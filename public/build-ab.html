@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Build A/B comparison notes and checks for the Form T-shirt project.">
+    <title>Build A/B notes · Form</title>
+    <link rel="stylesheet" href="/build-ab.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="ab-report">
+      <p class="eyebrow">FORM · T-SHIRT PROJECT</p>
+      <h1>Build A/B</h1>
+      <p>Both pages use the same Form white T-shirt concept, sizes, $28 demo price, checkout rules, and order history. The experiment compares how the information is arranged.</p>
+      <div class="report-card">
+        <h2>Open both versions</h2>
+        <p><a href="/build-a.html">Build A · editorial, quiet layout</a></p>
+        <p><a href="/build-b.html">Build B · quick-scan, structured layout</a></p>
+      </div>
+      <div class="report-card">
+        <h2>What changed</h2>
+        <table>
+          <thead><tr><th scope="col">Build A</th><th scope="col">Build B</th></tr></thead>
+          <tbody><tr><td>Large product image and quiet, information-first hero.</td><td>Bold headline, compact product facts, and a more direct order panel.</td></tr>
+          <tr><td>Details grouped below the purchase area.</td><td>Key details appear near the purchase area; supporting unknowns sit below.</td></tr>
+          <tr><td>Same product data and same checkout behavior.</td><td>Same product data and same checkout behavior.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="report-card">
+        <h2>Check protocol</h2>
+        <ol>
+          <li>In Build A and Build B, submit without a size. Confirm an error appears and no order is saved.</li>
+          <li>Try quantity 0 and 11. Confirm both are rejected; try quantity 1 and 3 and confirm totals of $28.00 and $84.00.</li>
+          <li>Use fake name/email values and place a demo order. Copy its reference and total from the confirmation.</li>
+          <li>Reload the same page, then switch to the other build in the same browser. Find the same reference and total in history.</li>
+        </ol>
+        <p><strong>Order safety:</strong> the button creates only a local demo record in this browser. There is no backend, payment, shipping, or real inventory. The name and email fields are validated but not stored.</p>
+      </div>
+      <div class="report-card">
+        <h2>Check results</h2>
+        <table>
+          <thead><tr><th scope="col">Check</th><th scope="col">Build A</th><th scope="col">Build B</th></tr></thead>
+          <tbody>
+            <tr><td>Missing size / invalid quantity</td><td>Automated browser check included in project workflow</td><td>Automated browser check included in project workflow</td></tr>
+            <tr><td>Total calculations and order history after reload</td><td>Automated browser check included in project workflow</td><td>Automated browser check included in project workflow</td></tr>
+            <tr><td>Classmate uncoached purchase walk-through</td><td class="pending">Pending classmate</td><td class="pending">Pending classmate</td></tr>
+          </tbody>
+        </table>
+        <p class="pending">Do not record a classmate result until the test happens. Add hesitation, chosen version, and reason here afterward.</p>
+      </div>
+      <div class="report-card">
+        <h2>Current choice</h2>
+        <p><strong>Provisional choice: Build A.</strong> Its quieter layout fits the Sage direction and gives unknown product details room to be explicit. This is a design hypothesis, not a classmate test result. Reconsider after someone tries both without coaching.</p>
+      </div>
+      <p><a href="/">Open the current Form storefront</a> · <a href="https://github.com/dnlog/is117-brand-studio">T-shirt repository</a></p>
+    </main>
+  </body>
+</html>
