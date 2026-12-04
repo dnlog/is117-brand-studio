@@ -1,3 +1,6 @@
+/* The guide's component selectors intentionally layer over base selectors. */
+/* stylelint-disable no-descending-specificity */
+
 /* Shared brand tokens. Change these after you agree on your brand direction.
    Both the storefront and the live style guide use this file. */
 :root {
