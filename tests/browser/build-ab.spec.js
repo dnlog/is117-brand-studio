@@ -13,18 +13,28 @@ for (const build of builds) {
     await page.getByLabel("Demo name").fill("Taylor Example");
     await page.getByLabel("Demo email").fill("demo@example.test");
     await page.getByRole("button", { name: /demo order/i }).click();
-    await expect(page.locator("#form-error")).toContainText("Choose a shirt size");
-    await expect(page.locator("#order-history")).toContainText("No demo orders yet");
+    await expect(page.locator("#form-error")).toContainText(
+      "Choose a shirt size",
+    );
+    await expect(page.locator("#order-history")).toContainText(
+      "No demo orders yet",
+    );
 
     await page.getByLabel("Size").selectOption("M");
     await page.getByLabel("Quantity").fill("0");
     await page.getByRole("button", { name: /demo order/i }).click();
-    await expect(page.locator("#form-error")).toContainText("whole-number quantity");
+    await expect(page.locator("#form-error")).toContainText(
+      "whole-number quantity",
+    );
 
     await page.getByLabel("Quantity").fill("11");
     await page.getByRole("button", { name: /demo order/i }).click();
-    await expect(page.locator("#form-error")).toContainText("whole-number quantity");
-    await expect(page.locator("#order-history")).toContainText("No demo orders yet");
+    await expect(page.locator("#form-error")).toContainText(
+      "whole-number quantity",
+    );
+    await expect(page.locator("#order-history")).toContainText(
+      "No demo orders yet",
+    );
   });
 
   test(`${build.name}: calculate, save a demo order, and retain it after reload`, async ({
@@ -37,11 +47,13 @@ for (const build of builds) {
     await page.getByLabel("Demo name").fill("Taylor Example");
     await page.getByLabel("Demo email").fill("demo@example.test");
     await page.getByRole("button", { name: /demo order/i }).click();
-    await expect(page.locator("#order-confirmation")).toContainText("FORM-DEMO-");
+    await expect(page.locator("#order-confirmation")).toContainText(
+      "FORM-DEMO-",
+    );
     await expect(page.locator("#order-confirmation")).toContainText("$84.00");
-    const reference = (await page.locator("#order-confirmation").textContent()).match(
-      /FORM-DEMO-[A-Z0-9]+/,
-    )?.[0];
+    const reference = (
+      await page.locator("#order-confirmation").textContent()
+    ).match(/FORM-DEMO-[A-Z0-9]+/)?.[0];
     expect(reference).toBeTruthy();
     await page.reload();
     await expect(page.locator("#order-history")).toContainText(reference);
@@ -58,9 +70,9 @@ test("the shared order history is visible after switching layouts", async ({
   await page.getByLabel("Demo name").fill("Taylor Example");
   await page.getByLabel("Demo email").fill("demo@example.test");
   await page.getByRole("button", { name: /demo order/i }).click();
-  const reference = (await page.locator("#order-confirmation").textContent()).match(
-    /FORM-DEMO-[A-Z0-9]+/,
-  )?.[0];
+  const reference = (
+    await page.locator("#order-confirmation").textContent()
+  ).match(/FORM-DEMO-[A-Z0-9]+/)?.[0];
   await page.goto("/build-b.html");
   await expect(page.locator("#order-history")).toContainText(reference);
   await expect(page.locator("#order-history")).toContainText("$28.00");
@@ -80,7 +92,9 @@ for (const build of builds) {
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBeTruthy();
-    await expect(page.getByRole("heading", { name: "Demo order history" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Demo order history" }),
+    ).toBeVisible();
     expect(failures).toEqual([]);
   });
 }

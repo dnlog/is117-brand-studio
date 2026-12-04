@@ -29,9 +29,10 @@
 
   const updateTotal = () => {
     const amount = Number(quantity.value);
-    total.textContent = Number.isInteger(amount) && amount > 0 && amount <= 10
-      ? `$${(price * amount).toFixed(2)}`
-      : "—";
+    total.textContent =
+      Number.isInteger(amount) && amount > 0 && amount <= 10
+        ? `$${(price * amount).toFixed(2)}`
+        : "â€”";
   };
 
   const renderHistory = () => {
@@ -44,11 +45,14 @@
       history.append(item);
       return;
     }
-    orders.slice().reverse().forEach((order) => {
-      const item = document.createElement("li");
-      item.textContent = `${order.reference} · ${order.quantity} × white tee · Total ${order.total}`;
-      history.append(item);
-    });
+    orders
+      .slice()
+      .reverse()
+      .forEach((order) => {
+        const item = document.createElement("li");
+        item.textContent = `${order.reference} Â· ${order.quantity} Ã— white tee Â· Total ${order.total}`;
+        history.append(item);
+      });
   };
 
   const showError = (message, field) => {
@@ -59,8 +63,12 @@
   };
 
   [size, quantity, name, email].forEach((field) => {
-    field.addEventListener("input", () => field.removeAttribute("aria-invalid"));
-    field.addEventListener("change", () => field.removeAttribute("aria-invalid"));
+    field.addEventListener("input", () =>
+      field.removeAttribute("aria-invalid"),
+    );
+    field.addEventListener("change", () =>
+      field.removeAttribute("aria-invalid"),
+    );
   });
   quantity.addEventListener("input", updateTotal);
 
@@ -68,13 +76,24 @@
     event.preventDefault();
     error.hidden = true;
     confirmation.hidden = true;
-    [size, quantity, name, email].forEach((field) => field.removeAttribute("aria-invalid"));
+    [size, quantity, name, email].forEach((field) =>
+      field.removeAttribute("aria-invalid"),
+    );
 
-    if (!size.value) return showError("Choose a shirt size before placing the demo order.", size);
-    if (!validQuantity()) return showError("Enter a whole-number quantity from 1 to 10.", quantity);
-    if (!name.value.trim()) return showError("Enter a fake demo name, such as Taylor Example.", name);
+    if (!size.value)
+      return showError(
+        "Choose a shirt size before placing the demo order.",
+        size,
+      );
+    if (!validQuantity())
+      return showError("Enter a whole-number quantity from 1 to 10.", quantity);
+    if (!name.value.trim())
+      return showError("Enter a fake demo name, such as Taylor Example.", name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-      return showError("Enter a demo email in a valid format, such as demo@example.test.", email);
+      return showError(
+        "Enter a demo email in a valid format, such as demo@example.test.",
+        email,
+      );
     }
 
     const totalValue = (price * Number(quantity.value)).toFixed(2);

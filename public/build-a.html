@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Form's quiet, information-first white T-shirt demo.">
-    <title>Build A · Form</title>
-    <link rel="stylesheet" href="/build-ab.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Form's quiet, information-first white T-shirt demo."
+    />
+    <title>Build A Â· Form</title>
+    <link rel="stylesheet" href="/build-ab.css" />
     <script src="/build-ab.js" defer></script>
   </head>
   <body class="build-a">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="/build-a.html" aria-label="Form home">form<span>.</span></a>
+      <a class="wordmark" href="/build-a.html" aria-label="Form home"
+        >form<span>.</span></a
+      >
       <nav aria-label="Main navigation">
         <a href="#details">Details</a>
         <a href="#demo-order-form">Try the demo</a>
@@ -22,15 +27,28 @@
       <section class="product-layout" aria-labelledby="product-title">
         <div class="product-visual">
           <p class="eyebrow">THE EVERYDAY WHITE TEE</p>
-          <img src="/assets/white-shirt.svg" alt="Illustration of the front of a plain white T-shirt">
+          <img
+            src="/assets/white-shirt.svg"
+            alt="Illustration of the front of a plain white T-shirt"
+          />
           <p class="visual-caption">One shirt. Fewer guesses.</p>
         </div>
         <div class="product-copy">
           <p class="eyebrow">FORM / OBJECT 001</p>
-          <h1 id="product-title">The white T-shirt,<br>made easier to choose.</h1>
-          <p class="lede">A simple everyday tee, presented with the details we know and the details we still need to verify.</p>
-          <div class="price-row"><strong>$28.00</strong><span>concept demo price</span></div>
-          <p class="notice">This is a classroom prototype. No inventory, payment, or shipment exists.</p>
+          <h1 id="product-title">
+            The white T-shirt,<br />made easier to choose.
+          </h1>
+          <p class="lede">
+            A simple everyday tee, presented with the details we know and the
+            details we still need to verify.
+          </p>
+          <div class="price-row">
+            <strong>$28.00</strong><span>concept demo price</span>
+          </div>
+          <p class="notice">
+            This is a classroom prototype. No inventory, payment, or shipment
+            exists.
+          </p>
           <form class="order-card" id="demo-order-form" novalidate>
             <h2>Try a demo order</h2>
             <label for="size">Size</label>
@@ -41,23 +59,72 @@
               <option value="L">Large</option>
               <option value="XL">Extra large</option>
             </select>
-            <label for="quantity">Quantity <span class="hint">1–10 shirts</span></label>
-            <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" aria-required="true">
+            <label for="quantity"
+              >Quantity <span class="hint">1â€“10 shirts</span></label
+            >
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="10"
+              step="1"
+              value="1"
+              aria-required="true"
+            />
             <div class="form-grid">
-              <div><label for="full-name">Demo name</label><input id="full-name" name="full-name" autocomplete="off" placeholder="Taylor Example" aria-required="true"></div>
-              <div><label for="email">Demo email</label><input id="email" name="email" type="email" autocomplete="off" placeholder="demo@example.test" aria-required="true"></div>
+              <div>
+                <label for="full-name">Demo name</label
+                ><input
+                  id="full-name"
+                  name="full-name"
+                  autocomplete="off"
+                  placeholder="Taylor Example"
+                  aria-required="true"
+                />
+              </div>
+              <div>
+                <label for="email">Demo email</label
+                ><input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="off"
+                  placeholder="demo@example.test"
+                  aria-required="true"
+                />
+              </div>
             </div>
-            <p class="privacy-note">Use fake information only. This demo does not send or save your name or email.</p>
-            <div class="total-line"><span>Demo total</span><output id="order-total" aria-live="polite">$28.00</output></div>
+            <p class="privacy-note">
+              Use fake information only. This demo does not send or save your
+              name or email.
+            </p>
+            <div class="total-line">
+              <span>Demo total</span
+              ><output id="order-total" aria-live="polite">$28.00</output>
+            </div>
             <p class="form-error" id="form-error" role="alert" hidden></p>
-            <button class="primary-button" type="submit">Place demo order</button>
+            <button class="primary-button" type="submit">
+              Place demo order
+            </button>
           </form>
-          <p class="confirmation" id="order-confirmation" role="status" hidden></p>
-          <p class="switch-link">Compare the same shirt in <a href="/build-b.html">Build B →</a></p>
+          <p
+            class="confirmation"
+            id="order-confirmation"
+            role="status"
+            hidden
+          ></p>
+          <p class="switch-link">
+            Compare the same shirt in <a href="/build-b.html">Build B â†’</a>
+          </p>
         </div>
       </section>
       <section id="details" class="details-section">
-        <div><p class="eyebrow">KNOWN / NOT SUPPLIED</p><h2>Clear details, including the gaps.</h2></div>
+        <div>
+          <p class="eyebrow">KNOWN / NOT SUPPLIED</p>
+          <h2>Clear details, including the gaps.</h2>
+        </div>
         <div class="detail-list">
           <p><span>Color</span><strong>White</strong></p>
           <p><span>Fabric composition</span><strong>Not supplied</strong></p>
@@ -67,10 +134,20 @@
         </div>
       </section>
       <section class="history-section" aria-labelledby="history-heading">
-        <div><p class="eyebrow">THIS BROWSER ONLY</p><h2 id="history-heading">Demo order history</h2><p>Orders are stored locally in this browser so you can reload and find them. No customer details are stored.</p></div>
+        <div>
+          <p class="eyebrow">THIS BROWSER ONLY</p>
+          <h2 id="history-heading">Demo order history</h2>
+          <p>
+            Orders are stored locally in this browser so you can reload and find
+            them. No customer details are stored.
+          </p>
+        </div>
         <ol id="order-history" class="order-history" aria-live="polite"></ol>
       </section>
     </main>
-    <footer><span>FORM · classroom concept</span><a href="/build-ab.html">Build A/B check notes</a></footer>
+    <footer>
+      <span>FORM Â· classroom concept</span
+      ><a href="/build-ab.html">Build A/B check notes</a>
+    </footer>
   </body>
 </html>
