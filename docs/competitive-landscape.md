@@ -16,6 +16,30 @@ The pages make different kinds of decision information visible: material and fit
 
 The learner chose **fabric composition** as the first evidence topic for Form. A useful next source would be the actual product listing, supplier specification, or garment label for the shirt being proposed. Form could then show the verified composition and any supporting certification or sourcing information, while marking anything unavailable. The current Form demo has no such documentation. The fictional $28 demo price is not a chosen real price and should not be used to position Form against these products.
 
+## Two brand-position alternatives
+
+These are positioning alternatives about the audience, need, and value Form would offer. They are not visual-style alternatives. Both remain hypotheses until tested with shoppers.
+
+### Position A — Evidence-first everyday tee
+
+**For** a low-key everyday shopper who wants to judge a plain white tee before buying, **Form is** the straightforward basics brand that puts verified product facts and missing information in one place. **Unlike** a page that relies on broad quality language, Form would help the shopper see what is documented and what still needs checking.
+
+**Audience assumption:** the coffee-shop visitor and the low-bulk layering shopper may value material, fit, and care details when deciding. This is a planning assumption, not interview evidence.
+
+**What Form can support now:** the concept is white; composition, weight, fit, measurements, care, and sourcing are not supplied. The page can truthfully make its information practice clear, but cannot promise comfort, durability, or superior quality.
+
+### Position B — Quietly considered everyday staple
+
+**For** someone who wants an understated shirt for ordinary plans, **Form is** a design-led basics brand offering a simple white tee without a prominent logo. The value is an easy-to-style, low-key look, with a few practical outfit ideas rather than a loud trend or status message.
+
+**Audience assumption:** some coffee-shop shoppers may prefer an unobtrusive look and simple styling suggestions. This is inferred from the persona hypothesis, not verified customer behavior.
+
+**What Form can support now:** the illustration shows a plain white, unmarked concept shirt and the site suggests outfit pairings. It cannot yet claim a particular fit, feel, fabric, or versatility in actual wear because those product details are not documented.
+
+### Working choice
+
+**Choose Position A as the primary position**, with Position B's restrained styling as a supporting expression. The competitor comparison shows that shoppers are given different kinds of material, fit, measurement, care, and sourcing information; the persona hypotheses also raise checkable questions about composition and layering. Evidence-first communication therefore gives Form a useful, Sage-aligned reason to exist without pretending the shirt's quality has been verified. For now, the honest benefit is clarity about the available evidence and gaps. This choice could change if shoppers value outfit styling more than product documentation or if a real product source changes what Form can credibly say.
+
 ## Persona hypothesis
 
 **Low-key coffee-shop visitor** is a fictional planning persona based only on the learner's stated audience idea. It is an assumption to guide a first page, not a real interview participant or validated customer profile.
