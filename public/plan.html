@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Form T-shirt project plan: shopper, honest persuasion, two layouts, stories, and checks." />
+    <title>Plan · Form T-shirt</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="plan.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="starter-notice" aria-label="Form brand statement">
+      <span><strong>Form / Everyday, without the extra noise.</strong></span>
+      <a href="index.html">Visit the storefront <span aria-hidden="true">↘</span></a>
+    </aside>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html" aria-label="Form storefront home">
+        <img class="wordmark" src="assets/form-wordmark.svg" alt="Form" width="150" height="36" />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html">Studio</a>
+      </nav>
+      <a class="bag-link" href="build-ab.html">Build A/B <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main" class="wrap plan-page">
+      <section class="page-hero" aria-labelledby="plan-title">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Form / T-shirt project</p>
+        <h1 id="plan-title">Plan.</h1>
+        <p class="hero-summary">Two ways for the same shopper to understand the shirt and try a safe demo order.</p>
+      </section>
+
+      <section class="plan-section" aria-labelledby="audience-title">
+        <div class="plan-heading"><span class="section-number">01 / Shopper and promise</span><h2 id="audience-title">Clear facts. No hype.</h2></div>
+        <div class="plan-content">
+          <p><strong>Primary shopper:</strong> the low-key coffee-shop visitor in the research persona. This is a planning hypothesis, not an interviewed customer. They want a simple white tee without a prominent logo and need enough trustworthy information to decide whether to try it.</p>
+          <p><strong>Secondary check:</strong> the layering shopper, who needs fit and fabric-weight information. Keep this as a check on information usefulness, not a second primary audience.</p>
+          <p><strong>Promise:</strong> “An everyday white T-shirt with an understated design and clear information, without the hype.” The competitor review shows how brands present material, fit, measurements, care, and production details. Form has no supplier or garment documentation, so those details stay “Not supplied”; the $28 shown in the prototype is fictional.</p>
+          <p><strong>Position:</strong> choose the evidence-first everyday tee as the lead idea, with quiet styling as its supporting expression. The research compares that position with a quietly considered everyday staple in <a href="https://github.com/dnlog/is117-brand-studio/blob/main/docs/competitive-landscape.md">Competitive landscape</a>.</p>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="persuasion-title">
+        <div class="plan-heading"><span class="section-number">02 / Honest persuasion</span><h2 id="persuasion-title">Help before asking.</h2></div>
+        <div class="plan-content">
+          <div class="plan-grid">
+            <article class="plan-card"><h3>Reciprocity</h3><p>Offer practical value before asking for an order: clear product facts, an honest “not supplied” note, and a useful styling idea. Add measurement guidance only when it can be made accurate. Keep help available without signing up or buying.</p></article>
+            <article class="plan-card"><h3>Commitment and consistency</h3><p>Let shoppers optionally choose “Keep it low-key” or “A little more polished,” then show a matching outfit idea. Treat this as a small preference choice, never a promise to buy. Do not preselect it, block the size controls, or save the preference.</p></article>
+          </div>
+          <p class="field-help">No invented reviews, popularity claims, countdowns, supplier claims, or pressure language. The shopper can skip or change the styling choice.</p>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="design-title">
+        <div class="plan-heading"><span class="section-number">03 / Two purchase layouts</span><h2 id="design-title">Same tee. Different order.</h2></div>
+        <div class="plan-content">
+          <div class="table-scroll" role="region" aria-label="Build A and Build B comparison" tabindex="0">
+            <table class="plan-table"><thead><tr><th scope="col">Choice</th><th scope="col">Build A · editorial</th><th scope="col">Build B · quick scan</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Page arrangement</th><td>Large shirt view and quieter product introduction; more detail follows the purchase area.</td><td>Compact product facts sit close to a more prominent order panel.</td></tr>
+                <tr><th scope="row">What stays the same</th><td colspan="2">Same white-shirt concept, fictional $28 price, size and quantity rules, fake demo contact fields, order reference, and local order history. The planned comparison holds product facts and checkout behavior constant.</td></tr>
+                <tr><th scope="row">Strength to check</th><td>Lets the shopper read the promise and product context before ordering.</td><td>Makes the order controls and key facts quicker to scan.</td></tr>
+                <tr><th scope="row">Risk to check</th><td>Important size and price information may take too long to reach on a phone.</td><td>Less context may make the promise and unknown product facts easier to miss.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Provisional choice: Build A.</strong> Its quiet, information-first arrangement fits the Sage-led direction and makes room for honest unknowns. Keep the modernist visual approach: restrained type, clear grid, low-key color, and direct labels. The modernist preview uses Josef Müller-Brockmann as a reference; the postmodernist preview uses Barbara Kruger. The choice is a hypothesis until the same shopper tasks are tried in both layouts.</p>
+          <p><strong>Comparison adjustment from feedback:</strong> align headline, description, order-button wording, and demo-safety copy before attributing a difference to layout. Peer issue <a href="https://github.com/dnlog/is117-brand-studio/issues/19">#19</a> observed that wording differs across current builds, which could change behavior on its own.</p>
+          <div class="plan-grid tool-grid">
+            <article class="plan-card"><h3>Chosen tools · HTML, CSS, JavaScript</h3><p>Static pages keep the two layouts easy to inspect and publish on GitHub Pages. Shared JavaScript validates the demo form, calculates the fictional total, creates a reference, and stores the non-personal order record in this browser.</p></article>
+            <article class="plan-card"><h3>Alternative · React</h3><p>React components and state can help when an interface has many reusable screens or complex updates. For one shirt and two static layouts, it would add setup without a clear benefit. Use the component and state ideas without adding a framework.</p></article>
+          </div>
+          <p class="field-help">The public storefront’s add-to-bag interaction is separate from the Build A/B demo-order flow. The bag summary does not place an order; Build A and Build B create the simulated order records used for the reload check.</p>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="stories-title">
+        <div class="plan-heading"><span class="section-number">04 / User stories and checks</span><h2 id="stories-title">What should work?</h2></div>
+        <div class="plan-content">
+          <div class="story-list">
+            <article class="story"><h3>US-01 · Judge the tee</h3><p><strong>As</strong> a low-key shopper choosing a white tee for an everyday outing, <strong>I want</strong> the product facts and unknowns in one place, <strong>so</strong> I can make an informed choice without relying on hype.</p><p><strong>Check:</strong> In both builds, find color, composition, fabric weight, fit/measurements, and care. Confirm unknown facts read “Not supplied,” the illustration is labeled illustrative, and no quality claim is presented as verified.</p></article>
+            <article class="story"><h3>US-02 · Choose size and quantity</h3><p><strong>As</strong> that shopper, <strong>I want</strong> to choose a size and valid quantity and see the total, <strong>so</strong> I know what the fictional demo order represents.</p><p><strong>Check:</strong> In both builds, test each size and quantities 1 and 3 ($28.00 and $84.00). Missing size and quantities 0, 11, or non-whole numbers should explain the problem and save no order.</p></article>
+            <article class="story"><h3>US-03 · Find my saved demo order</h3><p><strong>As</strong> that shopper, <strong>I want</strong> a reference and total I can find after a reload, <strong>so</strong> I can tell the two layouts saved the same demo order.</p><p><strong>Check:</strong> Use fake values such as Taylor Example and demo@example.test. Place an order, copy its reference and total, reload the same browser, and find that exact reference and total in history in both builds. JavaScript stores the reference, size, quantity, total, and time in localStorage under <code>form-demo-order-history-v1</code>; it does not store the fake name or email. Confirm the order's size is visible in history as suggested in <a href="https://github.com/dnlog/is117-brand-studio/issues/17">peer issue #17</a>.</p></article>
+            <article class="story"><h3>US-04 · Use the page on a phone or keyboard</h3><p><strong>As</strong> a shopper using a phone or keyboard, <strong>I want</strong> to reach the size and order controls and understand errors, <strong>so</strong> I can complete the demo without getting stuck.</p><p><strong>Check:</strong> At 360–375 px, repeat the size and order tasks without sideways scrolling. By keyboard, check visible focus, sensible Tab order, error focus and announcement, and a clear path back to shopping. Recheck optional styling controls do not cover navigation or affect the order.</p></article>
+            <article class="story"><h3>US-05 · Explore an optional style idea</h3><p><strong>As</strong> a shopper unsure how to style a plain tee, <strong>I want</strong> an optional idea matched to my preference, <strong>so</strong> I can consider the shirt in an everyday outfit without pressure.</p><p><strong>Check:</strong> Skip the preference, choose each direction, and reset it. Only the matching idea should appear; no preference is preselected or stored, and choosing it never changes the size, bag, or order.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="concepts-title">
+        <div class="plan-heading"><span class="section-number">05 / Component and state</span><h2 id="concepts-title">A page has reusable parts.</h2></div>
+        <div class="plan-content">
+          <p>A <strong>component</strong> is a reusable piece of a page. The product-facts block is one useful component: it groups fields such as color, fabric, fit, and care, and the same structure can appear in both purchase layouts.</p>
+          <p><strong>State</strong> is information that can change. The selected size and quantity are form state; changing quantity updates the total. After a valid demo order, JavaScript saves a reference and total so order history can restore them after reload. This is the state idea from the React documentary, shown in the project's plain JavaScript site rather than React.</p>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="safety-title">
+        <div class="plan-heading"><span class="section-number">06 / Checks and safety</span><h2 id="safety-title">Protect the shopper.</h2></div>
+        <div class="plan-content">
+          <ul class="plan-bullets">
+            <li><strong>Keyboard:</strong> test size choice, validation, order confirmation, reload history, and return links using Tab, Shift+Tab, Enter, and Space. Check visible focus and that errors are announced and cleared when corrected.</li>
+            <li><strong>Phone:</strong> at 360–375 px, compare both layouts, reach size and price promptly, and complete the demo without horizontal scrolling or covered controls.</li>
+            <li><strong>Private data:</strong> use only fake demo name/email values. The browser stores only the reference, size, quantity, total, and timestamp; no payment, address, or real contact details are requested. Never use real personal information in a demo.</li>
+            <li><strong>Measurement:</strong> compare the percentage of uncoached attempts that reach a saved reference and recover its same total after reload, plus time to finish. Use a stopwatch and anonymous paper tally; write down task outcome and hesitation, not classmates' private information.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="ai-title">
+        <div class="plan-heading"><span class="section-number">07 / AI review and classmate feedback</span><h2 id="ai-title">Revise from evidence.</h2></div>
+        <div class="plan-content">
+          <p>AI helped compare the existing persona, competitor notes, page code, and peer observations, then draft the stories and checks. I checked proposed claims against the project research and code. The plan keeps unverified product facts labeled, treats the shopper profiles as hypotheses, and leaves the layout choice provisional.</p>
+          <p>Peer feedback is recorded in <a href="https://github.com/dnlog/is117-brand-studio/issues/4">issue #4</a> and <a href="https://github.com/dnlog/is117-brand-studio/issues">issues #8–#21</a>. This plan responds by keeping fit facts explicitly unverified (#4), planning mobile and keyboard checks (#9–#12, #15–#16), showing size in saved history (#17), holding copy constant across layouts (#19), keeping preference controls optional/resettable (#20), and distinguishing the demo bag from simulated order checkout (#21).</p>
+          <p class="pending-note"><strong>Classmate story check still to record:</strong> ask a classmate to explain US-03 in their own words and describe how they would test that the same reference and total remain after reload. Add their explanation and any plan change here after the conversation. Existing issue feedback gives useful observations, but it does not document that specific teach-back.</p>
+          <p class="field-help">Research and current prototype: <a href="https://github.com/dnlog/is117-brand-studio/blob/main/docs/competitive-landscape.md">competitive landscape</a> · <a href="https://github.com/dnlog/is117-brand-studio/blob/main/SPEC.md">brand and audience decisions</a> · <a href="build-ab.html">live Build A/B comparison</a> · <a href="https://github.com/dnlog/is117-brand-studio">repository</a>.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>Form <span class="footer-separator"> / </span> IS117 Brand Studio</p>
+      <p class="footer-tagline">Planning draft · fictional product · no real checkout</p>
+      <a href="build-ab.html">Open Build A/B <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
