@@ -1,5 +1,7 @@
 # Competitive landscape, persona, and user stories
 
+**T-shirt Plan:** [Open the published Plan](https://dnlog.github.io/is117-brand-studio/plan.html). Source page: [public/plan.html](../public/plan.html).
+
 **Status:** Working draft for class review. The comparison uses three U.S. online product pages, as the learner-agreed comparison set; the learner confirmed the U.S. market assumption. Product prices and page details were checked on 2026-11-04 and may change. Audience descriptions below are inferences from brand/product positioning, not customer research.
 
 ## Competitive landscape
