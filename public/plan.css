@@ -1,0 +1,145 @@
+.plan-page {
+  padding-bottom: 4rem;
+}
+
+.plan-section {
+  display: grid;
+  grid-template-columns: 0.32fr 1fr;
+  gap: 2rem 3rem;
+  padding-block: 2.8rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.plan-heading h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+}
+
+.plan-heading .section-number {
+  color: var(--color-muted);
+}
+
+.plan-content {
+  min-width: 0;
+  max-width: 900px;
+  font-size: 0.88rem;
+}
+
+.plan-content > p + p,
+.plan-content > ul + p {
+  margin-top: 1rem;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.2rem;
+}
+
+.plan-card {
+  padding: 1.1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+.plan-card h3,
+.story h3 {
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+}
+
+.plan-card p,
+.story p {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-block: 1rem 1.3rem;
+  border: 1px solid var(--color-line);
+}
+
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.plan-table th,
+.plan-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.plan-table thead th {
+  background: var(--color-soft);
+  font-weight: 650;
+}
+
+.plan-table tbody th {
+  min-width: 8rem;
+  font-weight: 650;
+}
+
+.plan-table tr:last-child th,
+.plan-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.story-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.story {
+  padding: 1rem 1.1rem;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-white);
+}
+
+.story p {
+  line-height: 1.6;
+}
+
+.plan-bullets {
+  padding-left: 1.25rem;
+}
+
+.plan-bullets li + li {
+  margin-top: 0.8rem;
+}
+
+.pending-note {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-soft);
+}
+
+.plan-content code {
+  padding-inline: 0.2rem;
+  background: var(--color-soft);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 760px) {
+  .plan-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-table {
+    min-width: 690px;
+  }
+}
