@@ -1,100 +1,25 @@
 "use strict";
-
 (() => {
   const form = document.querySelector("#product-form");
+  const count = document.querySelector("#bag-count");
+  const validSizes = ["S", "M", "L", "XL"];
+  const readBag = () => { try { const v = JSON.parse(localStorage.getItem("form-demo-bag") || "[]"); return Array.isArray(v) ? v.filter((s) => validSizes.includes(s)) : []; } catch { return []; } };
+  const saveBag = (bag) => localStorage.setItem("form-demo-bag", JSON.stringify(bag));
+  if (count) count.textContent = String(readBag().length);
   if (!form) return;
-
-  const sizeError = document.querySelector("#size-error");
-  const bagCount = document.querySelector("#bag-count");
-  const bagStatus = document.querySelector("#bag-status");
-  const bagSummary = document.querySelector("#bag-summary");
-  const bagItems = document.querySelector("#bag-items");
-  const clearBag = document.querySelector("#clear-bag");
+  const error = document.querySelector("#size-error");
+  const status = document.querySelector("#bag-status");
+  const summary = document.querySelector("#bag-summary");
+  const items = document.querySelector("#bag-items");
+  const clear = document.querySelector("#clear-bag");
   const styleGoal = document.querySelector("#style-goal");
-  const styleGoalResult = document.querySelector("#style-goal-result");
-  const styleGoalCopy = document.querySelector("#style-goal-copy");
-  const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
-  let statusTimer;
-
-  const styleSuggestions = {
-    "low-key":
-      "Keep the rest of the outfit simple with muted colors and an easy layer.",
-    polished:
-      "Try dark trousers and a simple belt for a slightly more polished look.",
-  };
-
-  styleGoal?.addEventListener("change", () => {
-    const selected = styleGoal.querySelector(
-      'input[name="style-goal"]:checked',
-    );
-    const suggestion = selected && styleSuggestions[selected.value];
-    if (!suggestion || !styleGoalCopy || !styleGoalResult) return;
-
-    styleGoalCopy.textContent = suggestion;
-    styleGoalResult.hidden = false;
-  });
-
-  const announceBagStatus = (message) => {
-    window.clearTimeout(statusTimer);
-    bagStatus.textContent = message;
-    bagStatus.hidden = false;
-    statusTimer = window.setTimeout(() => {
-      bagStatus.hidden = true;
-    }, 5000);
-  };
-
-  const renderBag = () => {
-    bagCount.textContent = String(bag.length);
-    clearBag.disabled = bag.length === 0;
-    const itemWord = bag.length === 1 ? "item" : "items";
-    bagSummary.textContent = bag.length
-      ? `Your demo bag has ${bag.length} ${itemWord}.`
-      : "Your demo bag is empty. Choose a size to try it.";
-    bagItems.replaceChildren();
-    sizes.forEach((size) => {
-      const quantity = bag.filter((item) => item === size).length;
-      if (!quantity) return;
-      const item = document.createElement("li");
-      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
-      bagItems.append(item);
-    });
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    window.clearTimeout(statusTimer);
-    bagStatus.hidden = true;
-    const selected = form.querySelector('input[name="size"]:checked');
-    if (!selected || !sizes.includes(selected.value)) {
-      sizeError.hidden = false;
-      form.querySelectorAll('input[name="size"]').forEach((input) => {
-        input.setAttribute("aria-invalid", "true");
-      });
-      form.querySelector('input[name="size"]').focus();
-      return;
-    }
-
-    sizeError.hidden = true;
-    bag.push(selected.value);
-    renderBag();
-    const itemWord = bag.length === 1 ? "item" : "items";
-    announceBagStatus(
-      `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`,
-    );
-  });
-
-  form.addEventListener("change", () => {
-    sizeError.hidden = true;
-    form.querySelectorAll('input[name="size"]').forEach((input) => {
-      input.removeAttribute("aria-invalid");
-    });
-  });
-
-  clearBag.addEventListener("click", () => {
-    bag.length = 0;
-    renderBag();
-    announceBagStatus("Your demo bag is empty. Choose a size to try it again.");
-    form.querySelector('input[name="size"]:checked')?.focus();
-  });
+  const styleResult = document.querySelector("#style-goal-result");
+  const styleCopy = document.querySelector("#style-goal-copy");
+  const suggestions = { "low-key": "Keep the rest of the outfit simple with muted colors and an easy layer.", polished: "Try dark trousers and a simple belt for a slightly more polished look." };
+  styleGoal?.addEventListener("change", () => { const selected = styleGoal.querySelector('input[name="style-goal"]:checked'); const suggestion = selected && suggestions[selected.value]; if (!suggestion || !styleCopy || !styleResult) return; styleCopy.textContent = suggestion; styleResult.hidden = false; });
+  const render = () => { const bag = readBag(); if (count) count.textContent = String(bag.length); if (clear) clear.disabled = bag.length === 0; if (summary) summary.textContent = bag.length ? "Your demo bag has " + bag.length + (bag.length === 1 ? " item." : " items.") : "Your demo bag is empty. Choose a size to try it."; if (!items) return; items.replaceChildren(); validSizes.forEach((size) => { const qty = bag.filter((s) => s === size).length; if (!qty) return; const li = document.createElement("li"); li.textContent = "White T-shirt · Size " + size + " · Quantity " + qty + " · " + new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(qty * 28); items.append(li); }); };
+  form.addEventListener("submit", (event) => { event.preventDefault(); const selected = form.querySelector('input[name="size"]:checked'); if (!selected || !validSizes.includes(selected.value)) { error.hidden = false; form.querySelectorAll('input[name="size"]').forEach((input) => input.setAttribute("aria-invalid", "true")); form.querySelector('input[name="size"]').focus(); return; } error.hidden = true; const bag = readBag(); bag.push(selected.value); saveBag(bag); render(); if (status) { status.textContent = "Added a white T-shirt in size " + selected.value + ". Your demo bag has " + bag.length + (bag.length === 1 ? " item." : " items."); status.hidden = false; } });
+  form.addEventListener("change", () => { error.hidden = true; form.querySelectorAll('input[name="size"]').forEach((input) => input.removeAttribute("aria-invalid")); });
+  clear?.addEventListener("click", () => { saveBag([]); render(); if (status) { status.textContent = "Your demo bag is empty. Choose a size to try it again."; status.hidden = false; } form.querySelector('input[name="size"]:checked')?.focus(); });
+  render();
 })();
