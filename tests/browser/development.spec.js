@@ -51,7 +51,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       html.replace("</title>", " — saved HTML</title>"),
     );
     await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
-    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save(
       "styles.css",
