@@ -139,6 +139,17 @@
       );
     if (!validQuantity())
       return showError("Enter a whole-number quantity from 1 to 10.", quantity);
+    const bagItem = readBag();
+    if (
+      !bagItem ||
+      bagItem.size !== size.value ||
+      bagItem.quantity !== Number(quantity.value)
+    ) {
+      error.textContent = "Add or update this size and quantity in your demo bag before placing the order.";
+      error.hidden = false;
+      addToBag?.focus();
+      return;
+    }
     if (!name.value.trim())
       return showError("Enter a fake demo name, such as Taylor Example.", name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
