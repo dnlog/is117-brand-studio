@@ -50,7 +50,8 @@
       .reverse()
       .forEach((order) => {
         const item = document.createElement("li");
-        item.textContent = `${order.reference} Â· ${order.quantity} Ã— white tee Â· Total ${order.total}`;
+        const sizeLabel = order.size ? `Size ${order.size} · ` : "";
+        item.textContent = `${order.reference} · ${sizeLabel}${order.quantity} × white tee · Total ${order.total}`;
         history.append(item);
       });
   };
