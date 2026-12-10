@@ -17,7 +17,8 @@
   const bagSummary = document.querySelector("#demo-bag-summary");
   const addToBag = document.querySelector("#add-to-demo-bag");
   const clearBag = document.querySelector("#clear-demo-bag");
-  const money = (amount) => `$${amount.toFixed(2)}`;
+  const money = (amount) => `${amount.toFixed(2)}`;
+  let recentOrderTotal = null;
 
   const readOrders = () => {
     try {
@@ -73,11 +74,13 @@
     const bag = readBag();
     const amount = bag.length
       ? bagTotal(bag)
-      : Number.isInteger(Number(quantity.value)) &&
-          Number(quantity.value) > 0 &&
-          Number(quantity.value) <= 10
-        ? price * Number(quantity.value)
-        : null;
+      : recentOrderTotal !== null
+        ? recentOrderTotal
+        : Number.isInteger(Number(quantity.value)) &&
+            Number(quantity.value) > 0 &&
+            Number(quantity.value) <= 10
+          ? price * Number(quantity.value)
+          : null;
     total.textContent = amount === null ? "-" : money(amount);
   };
 
@@ -144,7 +147,14 @@
       field.removeAttribute("aria-invalid"),
     );
   });
-  quantity.addEventListener("input", updateTotal);
+  quantity.addEventListener("input", () => {
+    recentOrderTotal = null;
+    updateTotal();
+  });
+  size.addEventListener("change", () => {
+    recentOrderTotal = null;
+    updateTotal();
+  });
 
   addToBag?.addEventListener("click", () => {
     if (!size.value) {
@@ -155,6 +165,7 @@
     }
 
     error.hidden = true;
+    recentOrderTotal = null;
     [size, quantity].forEach((field) => field.removeAttribute("aria-invalid"));
     const bag = readBag();
     const existing = bag.find((item) => item.size === size.value);
@@ -168,6 +179,7 @@
   });
 
   clearBag?.addEventListener("click", () => {
+    recentOrderTotal = null;
     window.localStorage.removeItem(bagKey);
     renderBag();
   });
@@ -213,6 +225,7 @@
       placedAt: new Date().toISOString(),
     });
     window.localStorage.setItem(historyKey, JSON.stringify(orders));
+    recentOrderTotal = Number(totalValue);
     confirmation.textContent = `Demo order saved. Reference: ${reference}. Total: $${totalValue}. This is not a real purchase.`;
     confirmation.hidden = false;
     name.value = "";
