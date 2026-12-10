@@ -17,7 +17,7 @@
   const bagSummary = document.querySelector("#demo-bag-summary");
   const addToBag = document.querySelector("#add-to-demo-bag");
   const clearBag = document.querySelector("#clear-demo-bag");
-  const money = (amount) => `${amount.toFixed(2)}`;
+  const money = (amount) => "$" + amount.toFixed(2);
   let recentOrderTotal = null;
 
   const readOrders = () => {
