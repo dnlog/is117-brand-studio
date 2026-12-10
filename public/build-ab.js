@@ -101,7 +101,6 @@
       [
         ["Size", item.size],
         ["Quantity", String(item.quantity)],
-        ["Line total", money(price * item.quantity)],
       ].forEach(([label, value]) => {
         const term = document.createElement("dt");
         term.textContent = label;
