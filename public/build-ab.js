@@ -94,11 +94,32 @@
       return;
     }
 
-    const lines = bag.map(
-      (item) =>
-        `Size ${item.size} - Quantity ${item.quantity} - ${money(price * item.quantity)}`,
-    );
-    bagSummary.textContent = `${lines.join("; ")}. Bag total: ${money(bagTotal(bag))}`;
+    bagSummary.replaceChildren();
+    bag.forEach((item) => {
+      const line = document.createElement("dl");
+      line.className = "bag-count-line";
+      [
+        ["Size", item.size],
+        ["Quantity", String(item.quantity)],
+        ["Line total", money(price * item.quantity)],
+      ].forEach(([label, value]) => {
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const detail = document.createElement("dd");
+        detail.textContent = value;
+        line.append(term, detail);
+      });
+      bagSummary.append(line);
+    });
+
+    const grandTotal = document.createElement("p");
+    grandTotal.className = "bag-grand-total";
+    const totalLabel = document.createElement("span");
+    totalLabel.textContent = "Bag total";
+    const totalValue = document.createElement("strong");
+    totalValue.textContent = money(bagTotal(bag));
+    grandTotal.append(totalLabel, totalValue);
+    bagSummary.append(grandTotal);
     updateTotal();
   };
 
