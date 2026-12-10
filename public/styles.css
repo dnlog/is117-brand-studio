@@ -1493,6 +1493,48 @@ legend {
   }
 }
 
+.storage-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.storage-notice p {
+  max-width: 70rem;
+  font-size: 0.82rem;
+}
+
+.storage-notice .text-button {
+  color: inherit;
+  margin: 0;
+}
+
+.bag-quantity-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.bag-quantity-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.order-history {
+  padding-left: 1.25rem;
+}
+
+.order-history li {
+  padding: 0.35rem 0;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Dedicated demo bag page */
 

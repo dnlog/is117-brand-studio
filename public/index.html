@@ -12,9 +12,23 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="shirt-view.js" defer></script>
     <script src="shop.js" defer></script>
+    <script src="consent.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <section
+      id="storage-notice"
+      class="storage-notice"
+      aria-label="Cookie and storage notice"
+      hidden
+    >
+      <p>
+        <strong>Cookie &amp; storage notice</strong> This classroom demo uses
+        your browser storage to remember your bag and demo receipts. It does not
+        use tracking cookies, collect personal details, or take real payments.
+      </p>
+      <button type="button" class="text-button">Got it</button>
+    </section>
     <aside class="starter-notice" aria-label="Form brand statement">
       <span><strong>Form / Everyday, without the extra noise.</strong></span>
       <a href="#product-title"
@@ -123,19 +137,31 @@
               </div>
               <div>
                 <dt>Fit and measurements</dt>
-                <dd>Regular fit; <a href="https://ascolour.com/staple-tee-5001/">see supplier size guide</a></dd>
+                <dd>
+                  Regular fit;
+                  <a href="https://ascolour.com/staple-tee-5001/"
+                    >see supplier size guide</a
+                  >
+                </dd>
               </div>
               <div>
                 <dt>Care details</dt>
-                <dd>Machine wash cold with like colors; do not bleach, tumble dry, or dry clean; do not iron if printed; line dry in shade</dd>
+                <dd>
+                  Machine wash cold with like colors; do not bleach, tumble dry,
+                  or dry clean; do not iron if printed; line dry in shade
+                </dd>
               </div>
             </dl>
             <p class="field-help">
               Product specifications checked Dec 9, 2026 against the
-              <a href="https://ascolour.com/staple-tee-5001/">AS Colour product listing</a>
+              <a href="https://ascolour.com/staple-tee-5001/"
+                >AS Colour product listing</a
+              >
               and
-              <a href="https://info.ascolour.com/the-journal/choosing-the-right-tee">AS Colour fabric weight guide</a>.
-              The Form prototype references this product; no physical sample
+              <a
+                href="https://info.ascolour.com/the-journal/choosing-the-right-tee"
+                >AS Colour fabric weight guide</a
+              >. The Form prototype references this product; no physical sample
               was inspected. This site does not hold inventory or ship orders.
             </p>
           </section>
@@ -216,8 +242,8 @@
             </button>
           </form>
           <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
+            Classroom demo only. No real payment or personal information is
+            collected.
           </p>
         </div>
       </section>
@@ -235,13 +261,22 @@
           <p id="bag-summary" class="bag-message">
             Your demo bag is empty. Choose a size to try it.
           </p>
-          <ul id="bag-items" class="bag-items"></ul>
+          <ul id="bag-items" class="bag-items" aria-live="polite"></ul>
+          <div class="bag-total-row">
+            <span>Bag total</span><strong id="bag-total">$0.00</strong>
+          </div>
+          <button id="demo-order" class="button button-primary" type="button">
+            Place demo order
+          </button>
           <button id="clear-bag" class="text-button" type="button" disabled>
             Empty demo bag
           </button>
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            Bag contents and demo receipts are saved only in this browser. No
+            purchase is made.
           </p>
+          <h3>Order history</h3>
+          <ul id="order-history" class="order-history" aria-live="polite"></ul>
         </div>
       </section>
 
