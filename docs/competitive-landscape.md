@@ -16,7 +16,7 @@
 
 The pages make different kinds of decision information visible: material and fit, measurement help, certification or production details, and styling suggestions. In this three-product sample, each page lists a 100% cotton shirt, but gives shoppers different specifics: Supima® or Pima cotton, organic-content certification, or fiber weight and production origin. Those are seller-published product details, not independent tests. A fiber label alone does not establish how a particular shirt feels or wears over time, and the presence of a sustainability-related material claim does not prove that a product is broadly “sustainable.”
 
-The learner selected the white AS Colour Staple Tee 5001 as Form's product basis. The supplier listing gives a regular fit, 100% combed cotton for the white color, and care instructions; AS Colour's tee guide lists the 5001 at 180 GSM (5.3 oz/yd²). These sources were checked on 2026-12-09 and are linked on the storefront. The exact garment measurements remain in the supplier size guide, and no physical sample was inspected. The fictional $28 demo price is not a chosen real price and should not be used to position Form against these products.
+The learner selected the white AS Colour Staple Tee 5001 as Form's product basis. The [supplier listing](https://ascolour.com/staple-tee-5001/) gives a regular fit, 100% combed cotton for the white color, and care instructions; AS Colour's [tee weight guide](https://info.ascolour.com/the-journal/choosing-the-right-tee) lists the 5001 at 180 GSM (5.3 oz/yd²). These sources were checked on 2026-12-09 and are linked on the storefront. The exact garment measurements remain in the supplier size guide, and no physical sample was inspected. The fictional $28 demo price is not a chosen real price and should not be used to position Form against these products.
 
 ## Two brand-position alternatives
 
@@ -36,11 +36,11 @@ These are positioning alternatives about the audience, need, and value Form woul
 
 **Audience assumption:** some coffee-shop shoppers may prefer an unobtrusive look and simple styling suggestions. This is inferred from the persona hypothesis, not verified customer behavior.
 
-**What Form can support now:** the illustration shows a plain white, unmarked concept shirt and the site suggests outfit pairings. It cannot yet claim a particular fit, feel, fabric, or versatility in actual wear because those product details are not documented.
+**What Form can support now:** the illustration shows a plain white, unmarked concept shirt and the site suggests outfit pairings. The supplier supports its composition, weight, regular fit, and care claims. The site cannot claim a particular feel or actual-wear versatility because no sample was inspected.
 
 ### Working choice
 
-**Choose Position A as the primary position**, with Position B's restrained styling as a supporting expression. The competitor comparison shows that shoppers are given different kinds of material, fit, measurement, care, and sourcing information; the persona hypotheses also raise checkable questions about composition and layering. Evidence-first communication therefore gives Form a useful, Sage-aligned reason to exist without pretending the shirt's quality has been verified. For now, the honest benefit is clarity about the available evidence and gaps. This choice could change if shoppers value outfit styling more than product documentation or if a real product source changes what Form can credibly say.
+**Choose Position A as the primary position**, with Position B's restrained styling as a supporting expression. The competitor comparison shows that shoppers are given different kinds of material, fit, measurement, care, and sourcing information; the selected supplier listing gives Form checkable product facts. Evidence-first communication therefore gives Form a useful, Sage-aligned reason to exist while keeping supplier specifications distinct from untested claims about feel, comfort, and durability.
 
 ## Persona hypothesis
 
@@ -48,9 +48,9 @@ These are positioning alternatives about the audience, need, and value Form woul
 
 - **Situation:** Going to a coffee shop or another everyday outing.
 - **Goal:** Find a simple white tee that feels considered and distinctive without a prominent logo.
-- **Concern:** Wants to know what the shirt is made of and whether its quality is dependable; the actual product evidence has not been supplied.
+- **Concern:** Wants to know what the shirt is made of and whether it will feel right; supplier facts are available, but actual feel and durability have not been tested.
 - **Decision the page should support:** Whether the design and available product information are enough to choose the shirt.
-- **Information gap:** Fabric, fit, care, and durability need verified product information before the page can answer those questions.
+- **Information gap:** Supplier-listed fabric, fit, and care are now available; a physical sample would be needed to evaluate feel and durability.
 
 No age, occupation, demographic profile, or customer quote is invented here.
 
@@ -63,7 +63,7 @@ This is a planning hypothesis based on the learner's stated need, not a real per
 - **Concern:** The supplier lists a 180 GSM fabric and regular fit, but the shopper cannot judge hand feel, drape, or personal fit without trying an actual sample.
 - **Decision the page should support:** Whether verified fabric-weight and garment-measurement information suggests the shirt could work as a low-bulk layer.
 
-These are the shopper's desired qualities, not verified qualities of Form's shirt.
+These are the shopper's desired qualities, not outcomes proven by the supplier specifications.
 
 ## Draft agile user stories
 
