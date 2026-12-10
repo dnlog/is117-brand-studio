@@ -36,6 +36,46 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
 
+test("bag quantity, subtotal, and demo receipt persist through reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator('input[name="size"][value="M"]').check();
+  const add = page.getByRole("button", {
+    name: "Add to demo bag",
+    exact: true,
+  });
+  await add.click();
+  await add.click();
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#bag-total")).toHaveText("$56.00");
+  await page.reload();
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await expect(page.locator("#bag-total")).toHaveText("$56.00");
+  await page.getByRole("button", { name: "Place demo order" }).click();
+  const receipt = page.locator("#bag-status");
+  await expect(receipt).toContainText("Total: $56.00");
+  const reference = (await receipt.textContent()).match(/FORM-[A-Z0-9]+/)?.[0];
+  expect(reference).toBeTruthy();
+  await page.reload();
+  await expect(page.locator("#order-history")).toContainText(reference);
+  await expect(page.locator("#order-history")).toContainText("$56.00");
+});
+
+test("first-visit storage notice can be dismissed accessibly", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const notice = page.getByRole("region", {
+    name: "Cookie and storage notice",
+  });
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("does not use tracking cookies");
+  await notice.getByRole("button", { name: "Got it" }).click();
+  await page.reload();
+  await expect(notice).toBeHidden();
+});
+
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
   page,
 }) => {

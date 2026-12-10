@@ -1,25 +1,173 @@
 "use strict";
 (() => {
+  const price = 28;
+  const sizes = ["S", "M", "L", "XL"];
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+  const safeRead = (key, fallback) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const readBag = () => {
+    const raw = safeRead("form-demo-bag", {});
+    if (Array.isArray(raw))
+      return Object.fromEntries(
+        sizes.map((s) => [s, raw.filter((v) => v === s).length]),
+      );
+    return Object.fromEntries(
+      sizes.map((s) => [
+        s,
+        Number.isSafeInteger(raw?.[s]) && raw[s] > 0 ? Math.min(raw[s], 20) : 0,
+      ]),
+    );
+  };
+  const write = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  };
   const form = document.querySelector("#product-form");
-  const count = document.querySelector("#bag-count");
-  const validSizes = ["S", "M", "L", "XL"];
-  const readBag = () => { try { const v = JSON.parse(localStorage.getItem("form-demo-bag") || "[]"); return Array.isArray(v) ? v.filter((s) => validSizes.includes(s)) : []; } catch { return []; } };
-  const saveBag = (bag) => localStorage.setItem("form-demo-bag", JSON.stringify(bag));
-  if (count) count.textContent = String(readBag().length);
-  if (!form) return;
   const error = document.querySelector("#size-error");
   const status = document.querySelector("#bag-status");
-  const summary = document.querySelector("#bag-summary");
   const items = document.querySelector("#bag-items");
+  const summary = document.querySelector("#bag-summary");
+  const count = document.querySelector("#bag-count");
   const clear = document.querySelector("#clear-bag");
-  const styleGoal = document.querySelector("#style-goal");
-  const styleResult = document.querySelector("#style-goal-result");
-  const styleCopy = document.querySelector("#style-goal-copy");
-  const suggestions = { "low-key": "Keep the rest of the outfit simple with muted colors and an easy layer.", polished: "Try dark trousers and a simple belt for a slightly more polished look." };
-  styleGoal?.addEventListener("change", () => { const selected = styleGoal.querySelector('input[name="style-goal"]:checked'); const suggestion = selected && suggestions[selected.value]; if (!suggestion || !styleCopy || !styleResult) return; styleCopy.textContent = suggestion; styleResult.hidden = false; });
-  const render = () => { const bag = readBag(); if (count) count.textContent = String(bag.length); if (clear) clear.disabled = bag.length === 0; if (summary) summary.textContent = bag.length ? "Your demo bag has " + bag.length + (bag.length === 1 ? " item." : " items.") : "Your demo bag is empty. Choose a size to try it."; if (!items) return; items.replaceChildren(); validSizes.forEach((size) => { const qty = bag.filter((s) => s === size).length; if (!qty) return; const li = document.createElement("li"); li.textContent = "White T-shirt · Size " + size + " · Quantity " + qty + " · " + new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(qty * 28); items.append(li); }); };
-  form.addEventListener("submit", (event) => { event.preventDefault(); const selected = form.querySelector('input[name="size"]:checked'); if (!selected || !validSizes.includes(selected.value)) { error.hidden = false; form.querySelectorAll('input[name="size"]').forEach((input) => input.setAttribute("aria-invalid", "true")); form.querySelector('input[name="size"]').focus(); return; } error.hidden = true; const bag = readBag(); bag.push(selected.value); saveBag(bag); render(); if (status) { status.textContent = "Added a white T-shirt in size " + selected.value + ". Your demo bag has " + bag.length + (bag.length === 1 ? " item." : " items."); status.hidden = false; } });
-  form.addEventListener("change", () => { error.hidden = true; form.querySelectorAll('input[name="size"]').forEach((input) => input.removeAttribute("aria-invalid")); });
-  clear?.addEventListener("click", () => { saveBag([]); render(); if (status) { status.textContent = "Your demo bag is empty. Choose a size to try it again."; status.hidden = false; } form.querySelector('input[name="size"]:checked')?.focus(); });
+  const render = () => {
+    const bag = readBag();
+    const qty = sizes.reduce((sum, s) => sum + bag[s], 0);
+    if (count) count.textContent = String(qty);
+    if (summary)
+      summary.textContent = qty
+        ? "Your demo bag has " + qty + (qty === 1 ? " shirt." : " shirts.")
+        : "Your demo bag is empty. Choose a size to try it.";
+    if (clear) clear.disabled = qty === 0;
+    if (!items) return;
+    items.replaceChildren();
+    sizes
+      .filter((s) => bag[s])
+      .forEach((size) => {
+        const li = document.createElement("li");
+        li.className = "bag-line-item";
+        const detail = document.createElement("div");
+        [
+          "Size: " + size,
+          "Quantity: " + bag[size],
+          "Bag total: " + money.format(bag[size] * price),
+        ].forEach((text) => {
+          const line = document.createElement("span");
+          line.textContent = text;
+          detail.append(line);
+        });
+        const controls = document.createElement("div");
+        controls.className = "bag-quantity-controls";
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Remove one size " + size + " shirt");
+        minus.disabled = bag[size] <= 1;
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Add one size " + size + " shirt");
+        plus.disabled = bag[size] >= 20;
+        const setQty = (n) => {
+          bag[size] = n;
+          write("form-demo-bag", bag);
+          render();
+        };
+        minus.addEventListener("click", () => setQty(bag[size] - 1));
+        plus.addEventListener("click", () => setQty(bag[size] + 1));
+        controls.append(minus, plus);
+        li.append(detail, controls);
+        items.append(li);
+      });
+    const total = document.querySelector("#bag-total");
+    if (total) total.textContent = money.format(qty * price);
+  };
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selected = form.querySelector('input[name="size"]:checked');
+    if (!selected || !sizes.includes(selected.value)) {
+      if (error) error.hidden = false;
+      form.querySelector('input[name="size"]')?.focus();
+      return;
+    }
+    const bag = readBag();
+    if (bag[selected.value] >= 20) {
+      if (status) {
+        status.textContent = "The demo limit is 20 shirts per size.";
+        status.hidden = false;
+      }
+      return;
+    }
+    bag[selected.value]++;
+    const saved = write("form-demo-bag", bag);
+    render();
+    if (status) {
+      status.textContent = saved
+        ? "Added size " +
+          selected.value +
+          ". Your bag is saved in this browser."
+        : "Storage is unavailable in this browser, so your bag could not be saved.";
+      status.hidden = false;
+    }
+  });
+  clear?.addEventListener("click", () => {
+    write("form-demo-bag", {});
+    render();
+  });
+  form?.addEventListener("change", () => {
+    if (error) error.hidden = true;
+  });
+  document.querySelector("#demo-order")?.addEventListener("click", () => {
+    const bag = readBag();
+    const qty = sizes.reduce((sum, s) => sum + bag[s], 0);
+    if (!qty) return;
+    const reference =
+      "FORM-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const orders = safeRead("form-demo-orders", []);
+    orders.unshift({
+      reference,
+      total: qty * price,
+      createdAt: new Date().toISOString(),
+    });
+    const saved = write("form-demo-orders", orders.slice(0, 20));
+    if (status) {
+      status.textContent = saved
+        ? "Demo order " +
+          reference +
+          " saved. Total: " +
+          money.format(qty * price) +
+          ". Find it in Order history below."
+        : "Your browser could not save the demo receipt.";
+      status.hidden = false;
+    }
+    if (saved) {
+      write("form-demo-bag", {});
+      render();
+      showOrders();
+    }
+  });
+  const showOrders = () => {
+    const target = document.querySelector("#order-history");
+    if (!target) return;
+    target.replaceChildren();
+    safeRead("form-demo-orders", []).forEach((order) => {
+      const li = document.createElement("li");
+      li.textContent = order.reference + " — " + money.format(order.total);
+      target.append(li);
+    });
+  };
   render();
+  showOrders();
 })();
