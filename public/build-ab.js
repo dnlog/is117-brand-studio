@@ -4,6 +4,7 @@
 
   const price = 28;
   const historyKey = "form-demo-order-history-v1";
+  const bagKey = "form-demo-build-bag-v1";
   const size = document.querySelector("#size");
   const quantity = document.querySelector("#quantity");
   const name = document.querySelector("#full-name");
@@ -12,6 +13,9 @@
   const error = document.querySelector("#form-error");
   const confirmation = document.querySelector("#order-confirmation");
   const history = document.querySelector("#order-history");
+  const bagSummary = document.querySelector("#demo-bag-summary");
+  const addToBag = document.querySelector("#add-to-demo-bag");
+  const clearBag = document.querySelector("#clear-demo-bag");
 
   const readOrders = () => {
     try {
@@ -32,7 +36,33 @@
     total.textContent =
       Number.isInteger(amount) && amount > 0 && amount <= 10
         ? `$${(price * amount).toFixed(2)}`
-        : "â€”";
+        : "-";
+  };
+
+  const readBag = () => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(bagKey) || "null");
+      if (
+        saved &&
+        ["S", "M", "L", "XL"].includes(saved.size) &&
+        Number.isInteger(saved.quantity) &&
+        saved.quantity >= 1 &&
+        saved.quantity <= 10
+      ) {
+        return saved;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
+  const renderBag = () => {
+    if (!bagSummary) return;
+    const item = readBag();
+    bagSummary.textContent = item
+      ? `White T-shirt · Size ${item.size} · Quantity ${item.quantity} · Total ${(price * item.quantity).toFixed(2)}`
+      : "Your demo bag is empty. Choose a size and quantity, then add the shirt here.";
   };
 
   const renderHistory = () => {
@@ -73,6 +103,27 @@
   });
   quantity.addEventListener("input", updateTotal);
 
+  addToBag?.addEventListener("click", () => {
+    if (!size.value) {
+      return showError("Choose a shirt size before adding it to your demo bag.", size);
+    }
+    if (!validQuantity()) {
+      return showError("Enter a whole-number quantity from 1 to 10.", quantity);
+    }
+    error.hidden = true;
+    [size, quantity].forEach((field) => field.removeAttribute("aria-invalid"));
+    window.localStorage.setItem(
+      bagKey,
+      JSON.stringify({ size: size.value, quantity: Number(quantity.value) }),
+    );
+    renderBag();
+  });
+
+  clearBag?.addEventListener("click", () => {
+    window.localStorage.removeItem(bagKey);
+    renderBag();
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     error.hidden = true;
@@ -112,9 +163,12 @@
     confirmation.hidden = false;
     name.value = "";
     email.value = "";
+    window.localStorage.removeItem(bagKey);
+    renderBag();
     renderHistory();
   });
 
   updateTotal();
   renderHistory();
+  renderBag();
 })();
