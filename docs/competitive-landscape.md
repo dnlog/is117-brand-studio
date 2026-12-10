@@ -16,7 +16,7 @@
 
 The pages make different kinds of decision information visible: material and fit, measurement help, certification or production details, and styling suggestions. In this three-product sample, each page lists a 100% cotton shirt, but gives shoppers different specifics: Supima® or Pima cotton, organic-content certification, or fiber weight and production origin. Those are seller-published product details, not independent tests. A fiber label alone does not establish how a particular shirt feels or wears over time, and the presence of a sustainability-related material claim does not prove that a product is broadly “sustainable.”
 
-The learner chose **fabric composition** as the first evidence topic for Form. A useful next source would be the actual product listing, supplier specification, or garment label for the shirt being proposed. Form could then show the verified composition and any supporting certification or sourcing information, while marking anything unavailable. The current Form demo has no such documentation. The fictional $28 demo price is not a chosen real price and should not be used to position Form against these products.
+The learner selected the white AS Colour Staple Tee 5001 as Form's product basis. The supplier listing gives a regular fit, 100% combed cotton for the white color, and care instructions; AS Colour's tee guide lists the 5001 at 180 GSM (5.3 oz/yd²). These sources were checked on 2026-12-09 and are linked on the storefront. The exact garment measurements remain in the supplier size guide, and no physical sample was inspected. The fictional $28 demo price is not a chosen real price and should not be used to position Form against these products.
 
 ## Two brand-position alternatives
 
@@ -28,7 +28,7 @@ These are positioning alternatives about the audience, need, and value Form woul
 
 **Audience assumption:** the coffee-shop visitor and the low-bulk layering shopper may value material, fit, and care details when deciding. This is a planning assumption, not interview evidence.
 
-**What Form can support now:** the concept is white; composition, weight, fit, measurements, care, and sourcing are not supplied. The page can truthfully make its information practice clear, but cannot promise comfort, durability, or superior quality.
+**What Form can support now:** Form uses the white AS Colour Staple Tee 5001 as its product basis. The published specs support 100% combed cotton, 180 GSM (5.3 oz/yd²), regular fit, and supplier care instructions. Exact measurements should be checked against the supplier size guide. A physical sample has not been inspected, so the page does not promise feel, comfort, durability, or superior quality.
 
 ### Position B — Quietly considered everyday staple
 
@@ -60,7 +60,7 @@ This is a planning hypothesis based on the learner's stated need, not a real per
 
 - **Situation:** Looking for a plain white T-shirt to wear under other clothes.
 - **Goal:** A light-feeling, comfortable layer that sits close without adding much bulk.
-- **Concern:** Cannot judge fabric weight or fit from the current demo; both are marked “Not supplied.”
+- **Concern:** The supplier lists a 180 GSM fabric and regular fit, but the shopper cannot judge hand feel, drape, or personal fit without trying an actual sample.
 - **Decision the page should support:** Whether verified fabric-weight and garment-measurement information suggests the shirt could work as a low-bulk layer.
 
 These are the shopper's desired qualities, not verified qualities of Form's shirt.
