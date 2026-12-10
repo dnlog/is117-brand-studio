@@ -770,3 +770,35 @@ footer a {
     flex-direction: column;
   }
 }
+
+.secondary-button {
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.8rem 1.15rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  background: var(--soft);
+}
+
+.demo-bag-section {
+  background: var(--white);
+}
+
+.demo-bag-section .demo-bag-actions {
+  align-self: center;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.demo-bag-section .demo-bag-actions p {
+  margin-top: 0;
+  color: var(--muted);
+}
