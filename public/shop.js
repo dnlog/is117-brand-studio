@@ -38,6 +38,24 @@
   const form = document.querySelector("#product-form");
   const error = document.querySelector("#size-error");
   const status = document.querySelector("#bag-status");
+  let fadeTimer;
+  let hideTimer;
+  const announce = (message) => {
+    if (!status) return;
+    clearTimeout(fadeTimer);
+    clearTimeout(hideTimer);
+    status.classList.remove("is-fading");
+    status.hidden = false;
+    status.textContent = message;
+    void status.offsetWidth;
+    fadeTimer = setTimeout(() => {
+      status.classList.add("is-fading");
+      hideTimer = setTimeout(() => {
+        status.hidden = true;
+        status.classList.remove("is-fading");
+      }, 700);
+    }, 4500);
+  };
   const items = document.querySelector("#bag-items");
   const summary = document.querySelector("#bag-summary");
   const count = document.querySelector("#bag-count");
@@ -104,23 +122,19 @@
     }
     const bag = readBag();
     if (bag[selected.value] >= 20) {
-      if (status) {
-        status.textContent = "The demo limit is 20 shirts per size.";
-        status.hidden = false;
-      }
+      announce("The demo limit is 20 shirts per size.");
       return;
     }
     bag[selected.value]++;
     const saved = write("form-demo-bag", bag);
     render();
-    if (status) {
-      status.textContent = saved
+    announce(
+      saved
         ? "Added size " +
-          selected.value +
-          ". Your bag is saved in this browser."
-        : "Storage is unavailable in this browser, so your bag could not be saved.";
-      status.hidden = false;
-    }
+            selected.value +
+            ". Your bag is saved in this browser."
+        : "Storage is unavailable in this browser, so your bag could not be saved.",
+    );
   });
   clear?.addEventListener("click", () => {
     write("form-demo-bag", {});
@@ -142,16 +156,15 @@
       createdAt: new Date().toISOString(),
     });
     const saved = write("form-demo-orders", orders.slice(0, 20));
-    if (status) {
-      status.textContent = saved
+    announce(
+      saved
         ? "Demo order " +
-          reference +
-          " saved. Total: " +
-          money.format(qty * price) +
-          ". Find it in Order history below."
-        : "Your browser could not save the demo receipt.";
-      status.hidden = false;
-    }
+            reference +
+            " saved. Total: " +
+            money.format(qty * price) +
+            ". Find it in Order history below."
+        : "Your browser could not save the demo receipt.",
+    );
     if (saved) {
       write("form-demo-bag", {});
       render();
