@@ -110,9 +110,8 @@
     window.localStorage.setItem(historyKey, JSON.stringify(orders));
     confirmation.textContent = `Demo order saved. Reference: ${reference}. Total: $${totalValue}. This is not a real purchase.`;
     confirmation.hidden = false;
-    form.reset();
-    quantity.value = "1";
-    updateTotal();
+    name.value = "";
+    email.value = "";
     renderHistory();
   });
 
