@@ -96,28 +96,20 @@
 
     bagSummary.replaceChildren();
     bag.forEach((item) => {
-      const line = document.createElement("dl");
+      const line = document.createElement("div");
       line.className = "bag-count-line";
-      [
-        ["Size", item.size],
-        ["Quantity", String(item.quantity)],
-      ].forEach(([label, value]) => {
-        const term = document.createElement("dt");
-        term.textContent = label;
-        const detail = document.createElement("dd");
-        detail.textContent = value;
-        line.append(term, detail);
-      });
+
+      const sizeLine = document.createElement("p");
+      sizeLine.textContent = `Size: ${item.size}`;
+      const quantityLine = document.createElement("p");
+      quantityLine.textContent = `Quantity: ${item.quantity}`;
+      line.append(sizeLine, quantityLine);
       bagSummary.append(line);
     });
 
     const grandTotal = document.createElement("p");
     grandTotal.className = "bag-grand-total";
-    const totalLabel = document.createElement("span");
-    totalLabel.textContent = "Bag total";
-    const totalValue = document.createElement("strong");
-    totalValue.textContent = money(bagTotal(bag));
-    grandTotal.append(totalLabel, totalValue);
+    grandTotal.textContent = `Bag total: ${money(bagTotal(bag))}`;
     bagSummary.append(grandTotal);
     updateTotal();
   };
