@@ -189,7 +189,7 @@
       return showError("Enter a whole-number quantity from 1 to 10.", quantity);
     if (!name.value.trim())
       return showError("Enter a fake demo name, such as Taylor Example.", name);
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
       return showError(
         "Enter a demo email in a valid format, such as demo@example.test.",
         email,
