@@ -7,7 +7,7 @@
       name="description"
       content="Form's quiet, information-first white T-shirt demo."
     />
-    <title>Build A Â· Form</title>
+    <title>Build A | Form</title>
     <link rel="stylesheet" href="build-ab.css" />
     <script src="build-ab.js" defer></script>
   </head>
@@ -22,7 +22,7 @@
         >form<span>.</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="#details">Details</a>
+        <a href="#details">Details</a>\n        <a href="#demo-bag">Demo bag</a>
         <a href="#demo-order-form">Try the demo</a>
         <a href="build-ab.html">A/B notes</a>
       </nav>
@@ -64,7 +64,7 @@
               <option value="XL">Extra large</option>
             </select>
             <label for="quantity"
-              >Quantity <span class="hint">1â€“10 shirts</span></label
+              >Quantity <span class="hint">1-10 shirts</span></label
             >
             <input
               id="quantity"
@@ -109,7 +109,7 @@
               <span>Demo order total</span
               ><output id="order-total" aria-live="polite">$28.00</output>
             </div>
-            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="secondary-button" id="add-to-demo-bag" type="button">Add selected shirt to demo bag</button>\n            <p class="form-error" id="form-error" role="alert" hidden></p>
             <button class="primary-button" type="submit">
               Place demo order
             </button>
@@ -121,8 +121,19 @@
             hidden
           ></p>
           <p class="switch-link">
-            Compare the same shirt in <a href="build-b.html">Build B â†’</a>
+            Compare the same shirt in <a href="build-b.html">Build B -></a>
           </p>
+        </div>
+      </section>
+      <section id="demo-bag" class="history-section demo-bag-section" aria-labelledby="demo-bag-heading">
+        <div>
+          <p class="eyebrow">REVIEW BEFORE ORDERING</p>
+          <h2 id="demo-bag-heading">Your demo bag</h2>
+          <p id="demo-bag-summary" role="status" aria-live="polite">Your demo bag is empty. Choose a size and quantity, then add the shirt here.</p>
+        </div>
+        <div class="demo-bag-actions">
+          <p>One white T-shirt selection at a time. Change the size or quantity in the order form and update the bag here.</p>
+          <button class="secondary-button" id="clear-demo-bag" type="button">Clear demo bag</button>
         </div>
       </section>
       <section id="details" class="details-section">
@@ -151,7 +162,7 @@
       </section>
     </main>
     <footer>
-      <span>FORM Â· classroom concept</span
+      <span>FORM / classroom concept</span
       ><a href="build-ab.html">Build A/B check notes</a>
     </footer>
   </body>
