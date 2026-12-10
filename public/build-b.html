@@ -64,7 +64,7 @@
               <option value="XL">Extra large</option>
             </select>
             <label for="quantity"
-              >Quantity <span class="hint">1-10 shirts</span></label
+              >Quantity <span class="hint">1-10 per add</span></label
             >
             <input
               id="quantity"
@@ -109,7 +109,8 @@
               <span>Demo order total</span
               ><output id="order-total" aria-live="polite">$28.00</output>
             </div>
-            <button class="secondary-button" id="add-to-demo-bag" type="button">Add selected shirt to demo bag</button>\n            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="secondary-button" id="add-to-demo-bag" type="button">Add selected quantity to demo bag</button>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
             <button class="primary-button" type="submit">
               Place demo order
             </button>
@@ -132,7 +133,7 @@
           <p id="demo-bag-summary" role="status" aria-live="polite">Your demo bag is empty. Choose a size and quantity, then add the shirt here.</p>
         </div>
         <div class="demo-bag-actions">
-          <p>One white T-shirt selection at a time. Change the size or quantity in the order form and update the bag here.</p>
+          <p>Each click adds the selected quantity. Add the same size again to combine quantities; different sizes stay on separate lines. There is no combined bag quantity limit.</p>
           <button class="secondary-button" id="clear-demo-bag" type="button">Clear demo bag</button>
         </div>
       </section>
