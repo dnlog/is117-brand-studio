@@ -36,6 +36,34 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
 
+test("style guide samples navigate and change with the selected direction", async ({
+  page,
+}) => {
+  await page.goto("/styleguide.html");
+  await page.getByRole("link", { name: "Secondary action" }).click();
+  await expect(page).toHaveURL(/#voice$/);
+  await page.goto("/styleguide.html");
+  await page.getByLabel("Keep it low-key").check();
+  await expect(page.locator("#guide-style-result")).toContainText(
+    "muted colors and an easy layer",
+  );
+});
+
+test("shop confirmation fades before it is removed", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.locator('input[name="size"][value="M"]').check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+  const status = page.locator("#bag-status");
+  await expect(status).toBeVisible();
+  await page.clock.fastForward(4700);
+  await expect(status).toHaveClass(/is-fading/);
+  await page.clock.fastForward(800);
+  await expect(status).toBeHidden();
+});
+
 test("bag quantity, subtotal, and demo receipt persist through reload", async ({
   page,
 }) => {

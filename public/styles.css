@@ -221,6 +221,12 @@ p + p {
   color: var(--color-white);
   font-size: 0.88rem;
   text-align: center;
+  opacity: 1;
+  transition: opacity 650ms ease;
+}
+
+.bag-toast.is-fading {
+  opacity: 0;
 }
 
 .brand-link {

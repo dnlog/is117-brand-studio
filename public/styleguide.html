@@ -135,7 +135,7 @@
                 width="72"
                 height="18"
               />
-              <p>Small-size preview  -  72px wide</p>
+              <p>Small-size preview - 72px wide</p>
             </div>
             <div class="logo-variant">
               <img
@@ -145,7 +145,7 @@
                 width="150"
                 height="36"
               />
-              <p>Monochrome preview  -  one color</p>
+              <p>Monochrome preview - one color</p>
             </div>
           </div>
           <p class="guide-note">
@@ -342,10 +342,10 @@
         </div>
         <div class="guide-content">
           <div class="button-samples">
-            <span class="button button-primary"
-              >Primary action <span aria-hidden="true">-></span></span
-            ><span class="button button-secondary"
-              >Secondary action <span aria-hidden="true">-></span></span
+            <a class="button button-primary" href="index.html#product-form"
+              >Primary action <span aria-hidden="true">-></span></a
+            ><a class="button button-secondary" href="#voice"
+              >Secondary action <span aria-hidden="true">-></span></a
             >
           </div>
           <div class="product-visual product-visual-sample">
@@ -420,17 +420,30 @@
               </div>
               <div>
                 <dt>Measurements</dt>
-                <dd><a href="https://ascolour.com/staple-tee-5001/">Supplier size guide</a></dd>
+                <dd>
+                  <a href="https://ascolour.com/staple-tee-5001/"
+                    >Supplier size guide</a
+                  >
+                </dd>
               </div>
               <div>
                 <dt>Care details</dt>
-                <dd>Machine wash cold with like colors; do not bleach, tumble dry, or dry clean; do not iron if printed; line dry in shade</dd>
+                <dd>
+                  Machine wash cold with like colors; do not bleach, tumble dry,
+                  or dry clean; do not iron if printed; line dry in shade
+                </dd>
               </div>
             </dl>
             <p class="field-help">
               Supplier specs checked Dec 9, 2026. See the
-              <a href="https://ascolour.com/staple-tee-5001/">AS Colour product listing</a> and
-              <a href="https://info.ascolour.com/the-journal/choosing-the-right-tee">fabric weight guide</a>. No physical sample was inspected.
+              <a href="https://ascolour.com/staple-tee-5001/"
+                >AS Colour product listing</a
+              >
+              and
+              <a
+                href="https://info.ascolour.com/the-journal/choosing-the-right-tee"
+                >fabric weight guide</a
+              >. No physical sample was inspected.
             </p>
           </div>
           <aside class="styling-note" aria-labelledby="sample-note-title">
@@ -442,18 +455,23 @@
               outfit.
             </p>
           </aside>
-          <fieldset class="style-goal" disabled>
+          <fieldset class="style-goal" id="guide-style-goal">
             <legend>Want to explore another direction?</legend>
             <p class="field-help">
               Optional. Choose a direction for a matching outfit idea.
             </p>
             <div class="style-goal-options">
               <label class="style-goal-option">
-                <input type="radio" name="sample-style-goal" />
+                <input type="radio" name="sample-style-goal" value="low-key" />
                 <span>Keep it low-key</span>
               </label>
               <label class="style-goal-option">
-                <input type="radio" name="sample-style-goal" checked />
+                <input
+                  type="radio"
+                  name="sample-style-goal"
+                  value="polished"
+                  checked
+                />
                 <span>A little more polished</span>
               </label>
             </div>
@@ -462,16 +480,16 @@
             <p id="second-note-title" class="styling-note-label">
               One more idea
             </p>
-            <p>
+            <p id="guide-style-result" role="status" aria-live="polite">
               Try dark trousers and a simple belt for a slightly more polished
               look.
             </p>
           </aside>
           <p class="guide-note">
-            These options show a static sample; try the working style-goal
-            choices on the <a href="index.html">storefront</a>. Use a clear
-            action label and a visible keyboard focus state. Try the real size
-            choice, validation, and demo-bag feedback there too.
+            Try the live sample above, then visit the
+            <a href="index.html">storefront</a> to choose a size and test the
+            saved demo bag. Use the focus outline to follow both actions by
+            keyboard.
           </p>
         </div>
       </section>
@@ -493,7 +511,9 @@
           <div class="voice-grid">
             <div>
               <h3>Draft interface line</h3>
-              <p class="voice-example">"White color: 100% combed cotton, per the supplier."</p>
+              <p class="voice-example">
+                "White color: 100% combed cotton, per the supplier."
+              </p>
               <p>Say what is known and name the information gap plainly.</p>
             </div>
             <div>
